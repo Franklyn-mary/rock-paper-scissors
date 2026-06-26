@@ -11,5 +11,33 @@ function getComputerChoice() {
     }
     return userChoice;
 }
-console.log(gethumanChoice());
-console.log(getComputerChoice());
+
+function playGame() {
+    let humanScore = 0;
+    let computerScore = 0;
+
+    function playRound() {
+    const computerChoice = getComputerChoice();
+    const humanChoice = gethumanChoice();
+
+    if (humanChoice === computerChoice) {
+        alert(`It's a tie! Both chose ${humanChoice}.`);
+    } else if ((humanChoice === 'rock' && computerChoice === 'scissors') ||
+               (humanChoice === 'paper' && computerChoice === 'rock') ||
+               (humanChoice === 'scissors' && computerChoice === 'paper')) {
+        humanScore++;
+        alert(`You win! ${humanChoice} beats ${computerChoice}.`);
+    } else {
+        computerScore++;
+        alert(`You lose! ${computerChoice} beats ${humanChoice}.`);
+    }
+    alert(`Score: You - ${humanScore}, Computer - ${computerScore}`);
+}
+    playRound(humanScore, computerScore);
+
+    const rounds = 5;
+    for (let i = 0; i < rounds; i++) {
+        playRound();
+    }
+}
+playGame();
